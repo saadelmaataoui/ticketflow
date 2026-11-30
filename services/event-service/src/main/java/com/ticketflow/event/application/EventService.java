@@ -105,7 +105,7 @@ public class EventService {
         return eventMapper.toResponse(savedEvent);
     }
 
-    private void validateEvent(Event event) {
+    void validateEvent(Event event) {
         if (event.getVenue() == null) {
             throw new IllegalArgumentException("Venue information is missing");
         }
