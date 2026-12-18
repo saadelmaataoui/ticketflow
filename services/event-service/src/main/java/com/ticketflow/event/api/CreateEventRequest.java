@@ -1,21 +1,17 @@
 package com.ticketflow.event.api;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Future;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import java.time.Instant;
 import java.util.List;
 
 public record CreateEventRequest(
-        @NotBlank @Size(max = 160) String title,
+        @NotBlank(message = "Title is required") @Size(max = 160) String title,
         @Size(max = 2000) String description,
-        @NotBlank @Size(max = 80) String category,
-        @NotNull @Future Instant startsAt,
-        @NotNull @Valid VenueRequest venue,
-        @NotNull @NotEmpty @Valid List<TicketTierRequest> ticketTiers
+        @NotBlank(message = "Category is required") @Size(max = 80) String category,
+        @NotBlank(message = "Event start time is required") @Future Instant startsAt,
+        @NotNull(message = "Venue is required") @Valid VenueRequest venue,
+        @NotNull(message = "Ticket tiers are required") @NotEmpty @Valid List<TicketTierRequest> ticketTiers
 ) {
 }

@@ -8,14 +8,19 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    private static final String TIMESTAMP = "timestamp";
+
     @ExceptionHandler(EventNotFoundException.class)
     public ProblemDetail handleEventNotFoundException(EventNotFoundException ex) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problemDetail.setProperty(TIMESTAMP, Instant.now());
+        return problemDetail;
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -27,25 +32,31 @@ public class GlobalExceptionHandler {
 
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_REQUEST,
-                "One or more fields failed validation"
+                "Validation failed"
         );
         problemDetail.setProperty("errors", errors);
-
+        problemDetail.setProperty(TIMESTAMP, Instant.now());
         return problemDetail;
     }
 
     @ExceptionHandler(InvalidEventStateException.class)
     public ProblemDetail handleInvalidEventStateException(InvalidEventStateException ex) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        problemDetail.setProperty(TIMESTAMP, Instant.now());
+        return problemDetail;
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ProblemDetail handleIllegalArgumentException(IllegalArgumentException ex) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problemDetail.setProperty(TIMESTAMP, Instant.now());
+        return problemDetail;
     }
 
     @ExceptionHandler(OptimisticLockingFailureException.class)
     public ProblemDetail handleOptimisticLockingFailureException(OptimisticLockingFailureException ex) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Event was modified concurrently. Please refresh and retry.");
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Event was modified concurrently. Please refresh and retry.");
+        problemDetail.setProperty(TIMESTAMP, Instant.now());
+        return problemDetail;
     }
 }

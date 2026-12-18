@@ -54,6 +54,8 @@ public class EventMapper {
     }
 
     private Venue toVenue(VenueRequest venueRequest) {
+        Objects.requireNonNull(venueRequest, "Venue request must not be null");
+
         return new Venue(
                 venueRequest.name().trim(),
                 venueRequest.city().trim(),
@@ -63,8 +65,10 @@ public class EventMapper {
     }
 
     private List<TicketTier> toTicketTiers(List<TicketTierRequest> tierRequests) {
+        Objects.requireNonNull(tierRequests, "Ticket tier requests must not be null");
         List<TicketTier> tiers = new ArrayList<>(tierRequests.size());
         for (TicketTierRequest tierRequest : tierRequests) {
+            Objects.requireNonNull(tierRequest, "Ticket tier request must not be null");
             tiers.add(new TicketTier(
                     UUID.randomUUID().toString(),
                     tierRequest.name().trim(),
