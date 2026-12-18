@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: booking-service
+  mongodb:
+    database: ticketflow_bookings
+    username: ${MONGO_USERNAME:ticketflow_admin}
+    password: ${MONGO_PASSWORD:dev_mongo_pass}
+    authentication-database: admin
+  data:
+    mongodb:
+      auto-index-creation: true
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD:dev_redis_pass}
+server:
+  port: 8081
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
+  endpoint:
+    health:
+      show-details: always
+booking:
+  seat-lock:
+    ttl: 5m
+  event-service:
+    base-url: ${EVENT_SERVICE_URL:http://localhost:8080}
+    connect-timeout: 2s
+    read-timeout: 3s
